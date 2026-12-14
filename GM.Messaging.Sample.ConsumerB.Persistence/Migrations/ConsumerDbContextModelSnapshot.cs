@@ -271,6 +271,11 @@ namespace GM.Messaging.Sample.ConsumerB.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("next_attempt_at_utc");
 
+                    b.Property<string>("OrderingKey")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("ordering_key");
+
                     b.Property<string>("Payload")
                         .IsRequired()
                         .HasColumnType("text")
@@ -301,6 +306,9 @@ namespace GM.Messaging.Sample.ConsumerB.Persistence.Migrations
 
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_inbox_messages_user_id");
+
+                    b.HasIndex("ConsumerName", "OrderingKey", "ReceivedAtUtc")
+                        .HasDatabaseName("ix_inbox_messages_ordering");
 
                     b.HasIndex("Ingested", "ProcessedAtUtc", "ReceivedAtUtc")
                         .HasDatabaseName("ix_inbox_messages_pending");

@@ -238,7 +238,8 @@ in `gm.dead-letters`.
 | `Messaging:OutboxRelay:MaxRetries`, `RetryBaseDelaySeconds`, `LeaseSeconds`, `RetentionDays` | producer worker | 5, 2 s, 60 s, 7 days |
 | `Messaging:Inbox:ConsumerName` | consumers | `consumer-a`, `consumer-b` |
 | `Messaging:Inbox:MaxAttempts`, `RetryBaseDelaySeconds` | ConsumerB (inbox worker) | 3, 2 s |
-| `ConsumerTopology:Bindings[].Sequential` | ConsumerB, order timeline queue | `true` |
+| `ConsumerTopology:Bindings[].Sequential` | ConsumerB, order timeline queue | `true` (one active consumer across replicas) |
+| `Messaging:Inbox:DeadLettersHoldOrderingKey` | consumers | `true` (default): a dead letter holds its order's later events |
 | `Messaging:Retry:MaxAttempts` | consumers (Wolverine retries) | 3 (A), 5 (B) |
 
 ## Scaling
