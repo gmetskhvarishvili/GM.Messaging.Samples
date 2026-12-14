@@ -55,6 +55,15 @@ relay publishes a key's events one at a time in the order they were raised, even
 ConsumerB reads both from one queue marked `"Sequential": true`, so its timeline shows an order before its
 payment. Events without a key, and different orders, don't wait for each other.
 
+The queue is declared with RabbitMQ's single active consumer, so with several ConsumerB replicas only one
+receives from it at a time (the others take over if it stops). If a timeline event fails for good, later events
+of the same order follow it to the dead-letter queue instead of overtaking it; replaying the dead-letter queue in
+order handles them in order (GM.Messaging 6.0).
+
+Upgrading a local broker from an earlier sample: ConsumerB stops at startup naming `gm.consumer-b.order-timeline`,
+because RabbitMQ won't add single active consumer to an existing queue. Delete that queue (it's recreated), or run
+`docker compose down -v` to start fresh.
+
 ## Event versions
 
 `InventoryUpdated` is at version 2 (`Warehouse` was renamed `WarehouseCode`). The producer worker and
