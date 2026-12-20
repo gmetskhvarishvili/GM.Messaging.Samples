@@ -8,7 +8,7 @@
 
     <ItemGroup>
         <PackageReference Include="FluentValidation" Version="12.1.1" />
-        <PackageReference Include="GM.API.Application" Version="2.4.0" />
+        <PackageReference Include="GM.API.Application" Version="2.4.1" />
         <PackageReference Include="GM.Mediator" Version="2.0.1" />
     </ItemGroup>
 
